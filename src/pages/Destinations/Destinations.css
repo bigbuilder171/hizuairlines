@@ -1,0 +1,114 @@
+.destinations-page {
+  min-height: 100vh;
+  background: transparent;
+}
+
+.destinations-header {
+  padding: calc(80px + var(--space-2xl)) 0 var(--space-2xl);
+  background: linear-gradient(
+    180deg,
+    var(--color-sky-light) 0%,
+    var(--neu-bg-base) 100%
+  );
+}
+
+.destinations-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: var(--space-xl);
+  padding: var(--space-2xl) 0 var(--space-3xl);
+}
+
+.destination-detail-card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-xl);
+}
+
+.destination-detail__emoji {
+  font-size: 4rem;
+  text-align: center;
+  margin-bottom: var(--space-lg);
+}
+
+.destination-detail__content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.destination-detail__city {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+  margin-bottom: var(--space-xs);
+}
+
+.destination-detail__country {
+  font-size: var(--font-size-base);
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-md);
+}
+
+.destination-detail__description {
+  font-size: var(--font-size-base);
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+  margin-bottom: var(--space-lg);
+}
+
+.destination-detail__highlights {
+  margin-bottom: var(--space-lg);
+  flex: 1;
+}
+
+.destination-detail__highlights h4 {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+  margin-bottom: var(--space-sm);
+}
+
+.destination-detail__highlights ul {
+  list-style: none;
+  padding: 0;
+}
+
+.destination-detail__highlights li {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-xs);
+}
+
+.destination-detail__footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: var(--space-lg);
+  border-top: 1px solid var(--color-pearl-gray);
+  margin-top: auto;
+}
+
+.destination-detail__price {
+  font-size: var(--font-size-base);
+  color: var(--color-text-secondary);
+}
+
+.destination-detail__price strong {
+  font-size: var(--font-size-xl);
+  color: var(--color-accent);
+  display: block;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .destinations-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-lg);
+  }
+
+  .destination-detail__emoji {
+    font-size: 3rem;
+  }
+}

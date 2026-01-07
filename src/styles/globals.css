@@ -1,0 +1,284 @@
+:root {
+  /* ===== Color Palette ===== */
+  /* Sky & Cloud Colors */
+  --color-sky-light: #F0F8FF;
+  --color-sky-medium: #D4E8F5;
+  --color-sky-blue: #8DC5E8;
+  --color-cloud-white: #FFFFFF;
+  --color-pearl-gray: #EDF2F7;
+  
+  /* Light Navy & Contrast */
+  --color-navy-deep: #4A6FA5;
+  --color-navy-medium: #6B8EC9;
+  --color-navy-light: #8FA8D0;
+  
+  /* Sunrise Gradient Colors */
+  --color-sunrise-gold: #FFD89C;
+  --color-sunrise-peach: #FFB997;
+  --color-sunrise-pink: #FF9A9E;
+  
+  /* UI Colors */
+  --color-text-primary: #4A6FA5;
+  --color-text-secondary: #7B92B8;
+  --color-text-light: #A8BCD6;
+  --color-accent: #4A9FE8;
+  --color-success: #7DD6AE;
+  --color-warning: #FFC56D;
+  --color-error: #FF8A8A;
+  
+  /* ===== Neumorphism Variables ===== */
+  --neu-bg-base: #FFFFFF;
+  --neu-shadow-dark: rgba(163, 177, 198, 0.4);
+  --neu-shadow-light: rgba(255, 255, 255, 1);
+  --neu-inset-shadow-dark: rgba(163, 177, 198, 0.35);
+  --neu-inset-shadow-light: rgba(255, 255, 255, 0.8);
+  
+  /* Shadow Distances */
+  --neu-distance-sm: 6px;
+  --neu-distance-md: 12px;
+  --neu-distance-lg: 20px;
+  
+  /* Border Radius */
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  
+  /* ===== Spacing ===== */
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-lg: 2rem;
+  --space-xl: 3rem;
+  --space-2xl: 4rem;
+  --space-3xl: 6rem;
+  
+  /* ===== Typography ===== */
+  --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-lg: 1.125rem;
+  --font-size-xl: 1.25rem;
+  --font-size-2xl: 1.5rem;
+  --font-size-3xl: 2rem;
+  --font-size-4xl: 2.5rem;
+  --font-size-5xl: 3rem;
+  
+  --font-weight-light: 300;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  
+  /* ===== Animation Timings ===== */
+  --transition-fast: 150ms;
+  --transition-base: 300ms;
+  --transition-slow: 500ms;
+  --transition-slower: 800ms;
+  
+  /* Easing Functions */
+  --ease-out-soft: cubic-bezier(0.33, 1, 0.68, 1);
+  --ease-in-soft: cubic-bezier(0.32, 0, 0.67, 0);
+  --ease-in-out-soft: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  
+  /* ===== Z-Index Layers ===== */
+  --z-background: -1;
+  --z-base: 0;
+  --z-content: 10;
+  --z-elevated: 20;
+  --z-navbar: 100;
+  --z-modal: 1000;
+  --z-tooltip: 2000;
+}
+
+/* ===== Reset & Base Styles ===== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-family);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-regular);
+  line-height: 1.6;
+  color: var(--color-text-primary);
+  background: var(--color-sky-light);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ===== Neumorphic Utilities ===== */
+.neu-raised {
+  background: var(--neu-bg-base);
+  box-shadow: 
+    var(--neu-distance-md) var(--neu-distance-md) calc(var(--neu-distance-md) * 2) var(--neu-shadow-dark),
+    calc(var(--neu-distance-md) * -1) calc(var(--neu-distance-md) * -1) calc(var(--neu-distance-md) * 2) var(--neu-shadow-light);
+  border-radius: var(--radius-md);
+}
+
+.neu-raised-sm {
+  background: var(--neu-bg-base);
+  box-shadow: 
+    var(--neu-distance-sm) var(--neu-distance-sm) calc(var(--neu-distance-sm) * 2) var(--neu-shadow-dark),
+    calc(var(--neu-distance-sm) * -1) calc(var(--neu-distance-sm) * -1) calc(var(--neu-distance-sm) * 2) var(--neu-shadow-light);
+  border-radius: var(--radius-sm);
+}
+
+.neu-raised-lg {
+  background: var(--neu-bg-base);
+  box-shadow: 
+    var(--neu-distance-lg) var(--neu-distance-lg) calc(var(--neu-distance-lg) * 2) var(--neu-shadow-dark),
+    calc(var(--neu-distance-lg) * -1) calc(var(--neu-distance-lg) * -1) calc(var(--neu-distance-lg) * 2) var(--neu-shadow-light);
+  border-radius: var(--radius-lg);
+}
+
+.neu-inset {
+  background: var(--neu-bg-base);
+  box-shadow: 
+    inset var(--neu-distance-sm) var(--neu-distance-sm) calc(var(--neu-distance-sm) * 2) var(--neu-inset-shadow-dark),
+    inset calc(var(--neu-distance-sm) * -1) calc(var(--neu-distance-sm) * -1) calc(var(--neu-distance-sm) * 2) var(--neu-inset-shadow-light);
+  border-radius: var(--radius-md);
+}
+
+.neu-flat {
+  background: var(--neu-bg-base);
+  box-shadow: 
+    4px 4px 8px var(--neu-shadow-dark),
+    -4px -4px 8px var(--neu-shadow-light);
+  border-radius: var(--radius-md);
+}
+
+/* ===== Animation Utilities ===== */
+.animate-fade-in {
+  animation: fadeIn var(--transition-slow) var(--ease-out-soft);
+}
+
+.animate-slide-up {
+  animation: slideUp var(--transition-slow) var(--ease-out-soft);
+}
+
+.animate-float {
+  animation: float 3s var(--ease-in-out-soft) infinite;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* ===== Responsive Typography ===== */
+@media (max-width: 768px) {
+  :root {
+    --font-size-3xl: 1.75rem;
+    --font-size-4xl: 2rem;
+    --font-size-5xl: 2.25rem;
+  }
+}
+
+/* ===== Accessibility: Reduced Motion ===== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  
+  .animate-fade-in,
+  .animate-slide-up,
+  .animate-float {
+    animation: none !important;
+  }
+}
+
+/* ===== Selection Styling ===== */
+::selection {
+  background: var(--color-accent);
+  color: white;
+}
+
+::-moz-selection {
+  background: var(--color-accent);
+  color: white;
+}
+
+/* ===== Scrollbar Styling ===== */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-pearl-gray);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-sky-blue);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-accent);
+}
+
+/* ===== Container ===== */
+.container {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 var(--space-lg);
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 0 var(--space-md);
+  }
+}
+
+/* ===== Section Spacing ===== */
+.section {
+  padding: var(--space-3xl) 0;
+}
+
+@media (max-width: 768px) {
+  .section {
+    padding: var(--space-2xl) 0;
+  }
+}

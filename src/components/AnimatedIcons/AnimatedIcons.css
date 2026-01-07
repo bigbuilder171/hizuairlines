@@ -1,0 +1,16 @@
+.animated-icon {
+  display: inline-block;
+  color: currentColor;
+  transition: color var(--transition-fast) var(--ease-out-soft);
+}
+
+.animated-icon:hover {
+  color: var(--color-accent);
+}
+
+/* Accessibility: Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .animated-icon {
+    animation: none !important;
+  }
+}

@@ -1,0 +1,108 @@
+.flight-search {
+  padding: var(--space-xl);
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.flight-search__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-lg);
+  flex-wrap: wrap;
+  gap: var(--space-md);
+}
+
+.flight-search__title {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+  margin: 0;
+}
+
+/* Trip Type Toggle */
+.flight-search__trip-type {
+  display: flex;
+  gap: var(--space-xs);
+  background: var(--neu-bg-base);
+  padding: 4px;
+  border-radius: var(--radius-md);
+  box-shadow: 
+    inset 2px 2px 4px var(--neu-inset-shadow-dark),
+    inset -2px -2px 4px var(--neu-inset-shadow-light);
+}
+
+.trip-type-btn {
+  padding: var(--space-xs) var(--space-md);
+  font-family: var(--font-family);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-sm);
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  transition: all var(--transition-base) var(--ease-out-soft);
+}
+
+.trip-type-btn--active {
+  background: linear-gradient(135deg, var(--color-accent), var(--color-sky-blue));
+  color: white;
+  box-shadow: 
+    4px 4px 8px rgba(91, 159, 216, 0.3),
+    -2px -2px 6px rgba(255, 255, 255, 0.5);
+}
+
+/* Form Layout */
+.flight-search__form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.flight-search__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-md);
+}
+
+.flight-search__passengers {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.flight-search__submit {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--space-md);
+}
+
+.flight-search__submit button {
+  min-width: 250px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .flight-search {
+    padding: var(--space-lg);
+  }
+
+  .flight-search__header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .flight-search__title {
+    font-size: var(--font-size-xl);
+  }
+
+  .flight-search__row {
+    grid-template-columns: 1fr;
+  }
+
+  .flight-search__submit button {
+    width: 100%;
+    min-width: auto;
+  }
+}

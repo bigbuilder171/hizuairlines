@@ -1,0 +1,308 @@
+.book-flight {
+  min-height: 100vh;
+  padding: calc(80px + var(--space-2xl)) 0 var(--space-3xl);
+  background: transparent;
+}
+
+/* Progress Steps */
+.booking-steps {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: var(--space-3xl);
+  padding: var(--space-xl);
+}
+
+.booking-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xs);
+  opacity: 0.4;
+  transition: opacity var(--transition-base) var(--ease-out-soft);
+}
+
+.booking-step--active {
+  opacity: 1;
+}
+
+.booking-step__number {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #FFFFFF;
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-lg);
+  color: var(--color-text-secondary);
+  box-shadow: 
+    6px 6px 12px var(--neu-shadow-dark),
+    -6px -6px 12px var(--neu-shadow-light);
+}
+
+.booking-step--active .booking-step__number {
+  background: linear-gradient(135deg, var(--color-accent), var(--color-sky-blue));
+  color: white;
+}
+
+.booking-step__label {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-secondary);
+}
+
+.booking-step__line {
+  width: 80px;
+  height: 2px;
+  background: var(--color-pearl-gray);
+  margin: 0 var(--space-md);
+}
+
+/* Page Title */
+.page-title {
+  font-size: var(--font-size-3xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+  text-align: center;
+  margin-bottom: var(--space-sm);
+}
+
+.page-subtitle {
+  font-size: var(--font-size-lg);
+  color: var(--color-text-secondary);
+  text-align: center;
+  margin-bottom: var(--space-2xl);
+}
+
+/* Flights List */
+.flights-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.flight-card {
+  padding: var(--space-xl);
+}
+
+.flight-card__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-lg);
+}
+
+.flight-card__airline {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-primary);
+}
+
+.flight-number {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+.flight-card__route {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: var(--space-lg);
+  margin-bottom: var(--space-xl);
+  padding: var(--space-lg) 0;
+}
+
+.route-point {
+  text-align: center;
+}
+
+.route-time {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+  margin-bottom: var(--space-xs);
+}
+
+.route-city {
+  font-size: var(--font-size-base);
+  color: var(--color-text-secondary);
+}
+
+.route-line {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+}
+
+.route-duration {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+.route-arrow {
+  font-size: var(--font-size-2xl);
+  color: var(--color-accent);
+}
+
+.flight-card__footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: var(--space-lg);
+  border-top: 1px solid var(--color-pearl-gray);
+}
+
+.flight-prices {
+  font-size: var(--font-size-lg);
+  color: var(--color-text-secondary);
+}
+
+.flight-prices strong {
+  color: var(--color-accent);
+  font-size: var(--font-size-2xl);
+}
+
+/* Seat Classes */
+.seat-classes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--space-xl);
+  margin-bottom: var(--space-2xl);
+}
+
+.seat-class-card {
+  text-align: center;
+  padding: var(--space-xl);
+  cursor: pointer;
+  border: 3px solid transparent;
+  transition: all var(--transition-base) var(--ease-out-soft);
+}
+
+.seat-class-card--selected {
+  border-color: var(--color-accent);
+  background: linear-gradient(135deg, rgba(91, 159, 216, 0.05), rgba(184, 216, 232, 0.05));
+}
+
+.seat-class__icon {
+  font-size: 3rem;
+  margin-bottom: var(--space-md);
+}
+
+.seat-class__name {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+  margin-bottom: var(--space-sm);
+}
+
+.seat-class__price {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-accent);
+  margin-bottom: var(--space-lg);
+}
+
+.seat-class__features {
+  list-style: none;
+  text-align: left;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+.seat-class__features li {
+  margin-bottom: var(--space-xs);
+}
+
+/* Booking Summary */
+.booking-summary {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: var(--space-2xl);
+}
+
+.booking-summary h2 {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+  margin-bottom: var(--space-xl);
+  text-align: center;
+}
+
+.summary-details {
+  margin-bottom: var(--space-2xl);
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  padding: var(--space-md) 0;
+  border-bottom: 1px solid var(--color-pearl-gray);
+  font-size: var(--font-size-base);
+  color: var(--color-text-secondary);
+}
+
+.summary-total {
+  font-size: var(--font-size-xl);
+  color: var(--color-text-primary);
+  border-bottom: none;
+  padding-top: var(--space-lg);
+  margin-top: var(--space-md);
+  border-top: 2px solid var(--color-pearl-gray);
+}
+
+.summary-total strong {
+  color: var(--color-accent);
+  font-size: var(--font-size-2xl);
+}
+
+/* Booking Actions */
+.booking-actions {
+  display: flex;
+  gap: var(--space-md);
+  justify-content: center;
+  margin-top: var(--space-xl);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .booking-steps {
+    padding: var(--space-md);
+  }
+
+  .booking-step__line {
+    width: 40px;
+    margin: 0 var(--space-xs);
+  }
+
+  .booking-step__label {
+    font-size: var(--font-size-xs);
+  }
+
+  .flight-card__route {
+    grid-template-columns: 1fr;
+    gap: var(--space-md);
+  }
+
+  .route-arrow {
+    transform: rotate(90deg);
+  }
+
+  .seat-classes {
+    grid-template-columns: 1fr;
+  }
+
+  .booking-actions {
+    flex-direction: column;
+  }
+
+  .booking-actions button {
+    width: 100%;
+  }
+}

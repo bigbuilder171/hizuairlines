@@ -1,0 +1,139 @@
+.animated-sky {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: var(--z-background);
+}
+
+/* Sunrise Gradient Background */
+.animated-sky__gradient {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    180deg,
+    #6BA3D8 0%,
+    #7BB5E3 20%,
+    #8DC5EE 40%,
+    #A0D4F7 60%,
+    #B4E1FC 80%,
+    #C8EDFF 100%
+  );
+  animation: gradientShift 30s ease-in-out infinite;
+}
+
+@keyframes gradientShift {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+
+/* Cloud Layers Container */
+.animated-sky__clouds {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.cloud-layer {
+  position: absolute;
+  width: 200%;
+  height: 100%;
+  will-change: transform;
+}
+
+.cloud-layer--1 {
+  top: 10%;
+  opacity: 0.3;
+}
+
+.cloud-layer--2 {
+  top: 30%;
+  opacity: 0.2;
+}
+
+.cloud-layer--3 {
+  top: 50%;
+  opacity: 0.15;
+}
+
+/* Individual Cloud */
+.cloud {
+  position: absolute;
+  width: 200px;
+  height: 60px;
+  color: rgba(255, 255, 255, 0.7);
+  filter: blur(1px);
+  animation: cloudFloat 6s ease-in-out infinite;
+}
+
+@keyframes cloudFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+.cloud svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* Planes Container */
+.animated-sky__planes {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.plane {
+  position: absolute;
+  transform: rotate(-45deg);
+  color: rgba(44, 62, 80, 0.4);
+  filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.1));
+  will-change: transform, opacity;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+  .cloud {
+    width: 150px;
+    height: 45px;
+  }
+
+  .plane svg {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+/* Accessibility: Disable animations if user prefers reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .animated-sky__gradient {
+    animation: none;
+  }
+
+  .cloud {
+    animation: none;
+  }
+
+  .plane {
+    display: none;
+  }
+}

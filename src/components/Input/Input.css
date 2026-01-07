@@ -1,0 +1,119 @@
+.neu-input-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  width: 100%;
+}
+
+.neu-input__label {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-primary);
+  margin-bottom: 4px;
+}
+
+.neu-input__required {
+  color: var(--color-error);
+  margin-left: 4px;
+}
+
+.neu-input-container {
+  position: relative;
+  width: 100%;
+}
+
+.neu-input {
+  width: 100%;
+  padding: var(--space-sm) var(--space-md);
+  font-family: var(--font-family);
+  font-size: var(--font-size-base);
+  color: var(--color-text-primary);
+  background: var(--neu-bg-base);
+  border: none;
+  border-radius: var(--radius-md);
+  outline: none;
+  transition: all var(--transition-base) var(--ease-out-soft);
+  box-shadow: 
+    inset 6px 6px 12px var(--neu-inset-shadow-dark),
+    inset -6px -6px 12px var(--neu-inset-shadow-light);
+}
+
+.neu-input--with-icon {
+  padding-left: calc(var(--space-md) + 32px);
+}
+
+.neu-input::placeholder {
+  color: var(--color-text-light);
+}
+
+.neu-input:focus {
+  box-shadow: 
+    inset 4px 4px 8px var(--neu-inset-shadow-dark),
+    inset -4px -4px 8px var(--neu-inset-shadow-light),
+    0 0 0 3px rgba(91, 159, 216, 0.1);
+}
+
+.neu-input:hover:not(:focus) {
+  box-shadow: 
+    inset 5px 5px 10px var(--neu-inset-shadow-dark),
+    inset -5px -5px 10px var(--neu-inset-shadow-light);
+}
+
+/* Input Icon */
+.neu-input__icon {
+  position: absolute;
+  left: var(--space-md);
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-secondary);
+  font-size: 1.2em;
+  pointer-events: none;
+}
+
+/* Error State */
+.neu-input--error {
+  box-shadow: 
+    inset 6px 6px 12px rgba(255, 107, 107, 0.15),
+    inset -6px -6px 12px var(--neu-inset-shadow-light),
+    0 0 0 2px rgba(255, 107, 107, 0.3);
+}
+
+.neu-input__error {
+  font-size: var(--font-size-xs);
+  color: var(--color-error);
+  margin-top: 4px;
+}
+
+/* Select Variant */
+select.neu-input {
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%236B7C93' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right var(--space-md) center;
+  padding-right: calc(var(--space-md) * 2 + 12px);
+}
+
+/* Textarea Variant */
+textarea.neu-input {
+  min-height: 120px;
+  resize: vertical;
+  font-family: var(--font-family);
+  line-height: 1.6;
+}
+
+/* Disabled State */
+.neu-input:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .neu-input {
+    font-size: var(--font-size-sm);
+  }
+}
